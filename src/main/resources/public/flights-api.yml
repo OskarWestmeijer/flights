@@ -15,42 +15,10 @@ externalDocs:
   description: https://github.com/OskarWestmeijer/flights
   url: 'https://github.com/OskarWestmeijer/flights'
 
-x-tagGroups:
-  - name: Resources
-    tags:
-      - connections_resource_tag
-  - name: Response Model
-    tags:
-      - connections_response_tag
-  - name: Response element
-    tags:
-      - connection_element_tag
-      - airport_tag
-
 tags:
   - name: connections_resource_tag
     x-displayName: Connections
     description: Available connections from HAM airport
-
-  - name: connections_response_tag
-    x-displayName: ConnectionsResponse
-    description: |
-      Container for multiple connection elements
-      <SchemaDefinition schemaRef="#/components/schemas/ConnectionsResponse" />
-
-  - name: connection_element_tag
-    x-displayName: Connection
-    description: |
-      Element of ConnectionsResponse
-      <SchemaDefinition schemaRef="#/components/schemas/Connection" />
-
-  - name: airport_tag
-    x-displayName: Airport
-    description: |
-      Airport
-      <SchemaDefinition schemaRef="#/components/schemas/Airport" />
-
-
 
 paths:
   /connections:
@@ -96,7 +64,7 @@ components:
           $ref: "#/components/schemas/Airport"
         connectionAirport:
           $ref: "#/components/schemas/Airport"
-        departureFlightCount":
+        departureFlightCount:
           type: integer
           description: Count of todays departures from HAM
           example: 2
@@ -109,7 +77,8 @@ components:
           description: Sum of todays departure and arrival flights between hamburg and the connection airport
           example: 3
         importedAt:
-          type: date
+          type: string
+          format: date-time
           description: UTC date
           example: 2024-09-21T10:11:44Z
 
