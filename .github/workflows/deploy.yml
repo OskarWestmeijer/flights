@@ -37,11 +37,8 @@ jobs:
             cd /deployments/flights
             git pull
             ./deploy.sh ${{ inputs.image_tag }}
-
-  smoke-test:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
+      # Same job = same runner IP as the SSH step: a runner the server lets in on 22 isn't
+      # blocked on 443 either, so a separate job's (possibly blocked) runner can't false-alarm.
       - uses: actions/checkout@v7
       - name: Smoke test live system (retries for up to 60s)
         run: ./.github/scripts/smoke-test.sh
